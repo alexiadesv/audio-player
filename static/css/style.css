@@ -1,0 +1,308 @@
+/*
+ * Shared layout + CD player primitives (both pages).
+ * Page-specific rules:  static/css/page1.css  |  static/css/page2.css
+ *
+ * QUICK MAP — WHERE TO EDIT (ALL CAPS SECTIONS BELOW):
+ *   PAGE 1 OVERRIDES .................  page1.css (search "PAGE 1 —")
+ *   DEFAULT CD / CASE (BASE RULES) ...  SEARCH: "DEFAULT CD COLUMN" / "cd-disc {"
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  color: #111;
+
+}
+
+/* --- homepage.png (full-page background; URL in base.html inline style) --- */
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/* One screen: no page scroll; card scales down to fit */
+.shell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  max-height: 100vh;
+  max-height: 100dvh;
+  padding: clamp(0.25rem, 1.2vmin, 0.75rem);
+  overflow: hidden;
+}
+
+/* Wrapper for homepage_front.png + homepage_accent.png + overlay content */
+.card-visual {
+  position: relative;
+  display: block;
+  width: fit-content;
+  /* Smaller card frame + accent vs full viewport width */
+  /* Narrower than original 1080px, but wide enough for three larger CDs */
+  max-width: min(860px, 94vw);
+  max-height: calc(100vh - clamp(0.5rem, 2.4vmin, 1.5rem));
+  max-height: calc(100dvh - clamp(0.5rem, 2.4vmin, 1.5rem));
+  margin: 0 auto;
+}
+
+/* --- homepage_front.png (<img class="card-visual__front"> in base.html) --- */
+.card-visual__front {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(860px, 94vw);
+  max-height: calc(100vh - clamp(0.5rem, 2.4vmin, 1.5rem));
+  max-height: calc(100dvh - clamp(0.5rem, 2.4vmin, 1.5rem));
+  object-fit: contain;
+}
+
+/* --- homepage_accent.png (glow/shade overlay on top of homepage_front.png) --- */
+.card-visual__accent {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+/* Interactive layer over homepage_front.png / homepage_accent.png */
+.card-visual__body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4% 5% 5.5%;
+  z-index: 1;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/*
+ * ═══════════════════════════════════════════════════════════════════════════════
+ * CD ROW — SPACE BETWEEN COLUMNS
+ * EDIT HERE:  .cd-row { gap: ... }
+ * PAGE 1 OVERRIDES:  page1.css  →  .page1 .page1__cd-row { gap: ... }
+ * ═══════════════════════════════════════════════════════════════════════════════
+ */
+/* Row: cd3.png / cd13.png / cd14.png discs inside cd case1.png */
+.cd-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(0.25rem, 1.5vmin, 1rem);
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/*
+ * ═══════════════════════════════════════════════════════════════════════════════
+ * DEFAULT CD COLUMN (CASE + BUTTONS) — PAGE 1:  .page1 .cd-unit  in page1.css
+ * EDIT HERE:  .cd-unit { width: ... }
+ * ═══════════════════════════════════════════════════════════════════════════════
+ */
+/* One column: cd case1.png + disc (cd3.png etc.) + play/pause + save button.png */
+.cd-unit {
+  flex: 0 1 auto;
+  width: min(210px, 26vmin, 23vw);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.15rem, 1.0vmin, 0.55rem);
+}
+
+/*
+ * ═══════════════════════════════════════════════════════════════════════════════
+ * DEFAULT — HOW WIDE THE CASE IS INSIDE THE COLUMN (PERCENT OF .cd-unit)
+ * EDIT HERE:  .cd-unit__visual { width: ...% }
+ * ═══════════════════════════════════════════════════════════════════════════════
+ */
+.cd-unit__visual {
+  width: 70%;
+}
+
+/* --- cd case1.png (jewel case frame; background-image in templates) --- */
+/*
+ * ═══════════════════════════════════════════════════════════════════════════════
+ * DEFAULT — JEWEL CASE SQUARE SIZE (cd case1.png)
+ * EDIT HERE:  .cd-case { max-width: ... }
+ * ═══════════════════════════════════════════════════════════════════════════════
+ */
+.cd-case {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: min(268px, 36vmin);
+  margin: 0 auto;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.page1 .cd-unit:hover .cd-case {
+  transform: translateY(-7px);
+}
+
+.cd-case__frame {
+  position: absolute;
+  inset: 0;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/*
+ * ═══════════════════════════════════════════════════════════════════════════════
+ * DEFAULT — DISC ART SIZE + POSITION (cd3.png / cd13.png / cd14.png) INSIDE CASE
+ * EDIT HERE:
+ *   - SIZE     →  width / height (%)
+ *   - POSITION →  left, top, margin-left, margin-top (NEGATIVE HALF OF SIZE TO CENTER)
+ *   - CROP     →  background-position
+ * PAGE 1:  .page1 .cd-disc  in page1.css
+ * ═══════════════════════════════════════════════════════════════════════════════
+ */
+.cd-disc {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 74%;
+  height: 74%;
+  margin-left: -37%;
+  margin-top: -37%;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.35);
+  z-index: 1;
+}
+
+/* Middle column offset (index.html adds .cd-disc--offset on column 2) */
+.cd-disc--offset {
+  margin-left: -39.5%;
+}
+
+/* Running: full spin. Paused: freeze at current angle (see player.js syncUiForId). */
+.cd-disc.is-spinning {
+  animation: spin-disc 4s linear infinite;
+  animation-play-state: running;
+}
+
+.cd-disc.is-spinning.cd-disc--spin-paused {
+  animation-play-state: paused;
+}
+
+@keyframes spin-disc {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- play button.png | pause button.png (swapped in player.js) --- + --- save button.png --- */
+.cd-unit__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.3rem, 5vmin, 0.3rem);
+}
+
+.btn-play {
+  appearance: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  background: transparent;
+  line-height: 0;
+  border-radius: 999px;
+  transition: filter 0.15s ease, transform 0.08s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: min(52px, 11vmin);
+  height: min(52px, 11vmin);
+  flex-shrink: 0;
+}
+
+.btn-play:hover {
+  transform: scale(1.07);
+}
+
+.btn-play:active {
+  transform: scale(0.97) translateY(1px);
+}
+
+.btn-play:focus {
+  outline: none;
+}
+
+/* play button.png / pause button.png — same slot so both icons match visual size */
+.btn-play__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: min(55px, 11vmin);
+  max-height: min(55px, 11vmin);
+  object-fit: contain;
+  object-position: center;
+}
+
+.btn-save {
+  display: inline-flex;
+  line-height: 0;
+  background: transparent;
+  border-radius: 10px;
+  transition: filter 0.2s ease, transform 0.15s ease;
+}
+
+.btn-save:hover {
+  transform: scale(1.08);
+}
+
+.btn-save:active {
+  transform: scale(0.95);
+}
+
+/* save button.png (save icon.png is also in page1_assets but not used here) */
+.btn-save img {
+  display: block;
+  height: auto;
+  max-height: min(48px, 10vmin);
+  width: auto;
+}
+
+@media (max-width: 720px) {
+  .cd-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: center;
+  }
+}

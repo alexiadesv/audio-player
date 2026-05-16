@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Happy Anniversary!</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/page2.css') }}">
+</head>
+<body class="is-page2">
+  <div class="page-bg" role="presentation" style="background-image: url('{{ url_for('page2_assets', filename='cdpage.png') }}');"></div>
+  <main class="shell">
+    <div class="card-visual page2-card-visual">
+      <img class="card-visual__front" src="{{ url_for('page2_assets', filename='cdpage_front.png') }}" alt="">
+      <img class="card-visual__accent" src="{{ url_for('page2_assets', filename='homepage_accent.png') }}" alt="">
+      <div class="card-visual__body card-visual__body--page2">
+        <div class="page2">
+          <section class="cd-row page2__cd-row" aria-label="Bonus track">
+            <article
+              class="cd-unit page2__cd-unit"
+              data-track-id="1"
+              data-audio="{{ url_for('static', filename='audio/vampire f4f.m4a') }}"
+            >
+              <div class="page2-layout">
+                <nav class="page2-back" aria-label="Back">
+                  <a class="page2-back__link" href="{{ url_for('page_one') }}">
+                    <img class="page2-back__img" src="{{ url_for('page2_assets', filename='back arrow.png') }}" alt="Back">
+                  </a>
+                </nav>
+                <div class="page2-left">
+                  <div class="page2-case-wrap">
+                    <img class="page2-star page2-star--top" src="{{ url_for('page2_assets', filename='Star 1.png') }}" alt="" role="presentation">
+                    <div class="cd-unit__visual">
+                      <div class="cd-case">
+                        <div class="cd-case__frame" style="background-image: url('{{ url_for('page2_assets', filename='cd case.png') }}');"></div>
+                        <div
+                          class="cd-disc"
+                          data-disc
+                          style="background-image: url('{{ url_for('page2_assets', filename='bonus cd.png') }}');"
+                          role="img"
+                          aria-label="Disc"
+                        ></div>
+                      </div>
+                    </div>
+                    <img class="page2-star page2-star--corner" src="{{ url_for('page2_assets', filename='Star 2.png') }}" alt="" role="presentation">
+                  </div>
+                  <img class="page2__title-img" src="{{ url_for('page2_assets', filename='title.png') }}" alt="">
+                  <div class="cd-unit__controls page2__controls">
+                    <button
+                      type="button"
+                      class="btn-play"
+                      data-play
+                      data-track="1"
+                      data-play-img="{{ url_for('page2_assets', filename='bonus play button.png') }}"
+                      data-pause-img="{{ url_for('page2_assets', filename='bonus pause button.png') }}"
+                      aria-pressed="false"
+                    >
+                      <img class="btn-play__img" src="{{ url_for('page2_assets', filename='bonus play button.png') }}" alt="Play">
+                    </button>
+                  </div>
+                </div>
+                <div class="page2-right">
+                  <img class="page2-right__heading" src="{{ url_for('page2_assets', filename='backstory.png') }}" alt="Backstory">
+                  <img class="page2-right__description" src="{{ url_for('page2_assets', filename='description.png') }}" alt="">
+                </div>
+              </div>
+            </article>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="{{ url_for('static', filename='js/player.js') }}" defer></script>
+</body>
+</html>

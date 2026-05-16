@@ -1,0 +1,281 @@
+/*
+ * Page 1 — index.html (extends base.html)
+ * Hero, three CD columns, next arrow, save buttons.
+ */
+
+/* Page 1 custom cursor (single clover) */
+body:has(.page1) {
+  cursor: url('/static/cursor-default.png'), auto;
+}
+
+body:has(.page1) a,
+body:has(.page1) button,
+body:has(.page1) [data-play],
+body:has(.page1) .btn-save,
+body:has(.page1) .pager__link {
+  cursor: url('/static/cursor-pointer.png'), pointer;
+}
+
+/* --- Page 1 (index.html): hero + cd row; next arrow absolutely on center-right --- */
+.page1 {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  /* Nudges title + CD row + controls down inside the card */
+  padding-top: clamp(1rem, 3.5vmin, 2rem);
+  /* Play/pause hit + icon (fixed icon box = play and pause match) */
+  --page1-control-hit: min(102px, 20vmin, 27vw);
+  --page1-control-icon: min(92px, 18.8vmin, 24vw);
+  /* Save only — smaller than play */
+  --page1-save-hit: min(60px, 12vmin, 17vw);
+  --page1-save-icon: min(52px, 10.5vmin, 14vw);
+}
+
+/*
+ * ═══════════════════════════════════════════════════════════════════════════════
+ * PAGE 1 — MOVE / SPACE THE THREE CD COLUMNS (NEXT ARROW: .page1 .pager — OUTSIDE THIS ROW)
+ * FILE: index.html — section.page1__cd-row
+ * EDIT HERE:
+ *   - GAP BETWEEN THE THREE CASES  →  .page1 .page1__cd-row { gap: ... }  (RULE IS BELOW .cd-row IN FILE)
+ *   - SHIFT ROW LEFT/RIGHT         →  .page1 .page1__cd-row { justify-content: ... }
+ *   - NUDGE ROW UP/DOWN VS TITLE   →  .hero { margin-bottom: ... }  OR  .page1__cd-row { margin-bottom: ... }
+ * ═══════════════════════════════════════════════════════════════════════════════
+ */
+
+/*
+ * ═══════════════════════════════════════════════════════════════════════════════
+ * PAGE 1 — RESIZE THE CD CASE (cd case1.png) — EACH COLUMN’S SQUARE FRAME
+ * EDIT HERE:
+ *   - CASE WIDTH / HEIGHT (SQUARE)  →  .page1 .cd-unit { width: ... }
+ *                                      AND  .page1 .cd-case { max-width: ... }
+ *   (KEEP BOTH VALUES IN SYNC FOR A CLEAN SQUARE CASE.)
+ *   - COLUMN INNER PADDING VS CASE    →  .page1 .cd-unit__visual { width: ... }  (100% = full column)
+ * ═══════════════════════════════════════════════════════════════════════════════
+ */
+.page1 .cd-unit {
+  width: min(220px, 160vmin, 32vw);
+  /* Do not set height — column is case + controls; a fixed square clips play/save */
+  margin-top: 19%;
+  /* Tighter stack: play/save sit closer under the case */
+  gap: clamp(0, 0.35vmin, 0.2rem);
+}
+
+.page1 .cd-unit__visual {
+  width: 100%;
+}
+
+.page1 .cd-case {
+  max-width: min(220px, 27vmin);
+}
+
+/*
+ * ═══════════════════════════════════════════════════════════════════════════════
+ * PAGE 1 — RESIZE + MOVE THE DISC ART (cd3.png / cd13.png / cd14.png) INSIDE THE CASE
+ * EDIT HERE:
+ *   - DISC BIGGER / SMALLER IN THE HOLE     →  width: ...%   height: ...%
+ *   - HALF OF WIDTH/HEIGHT AS NEGATIVE MARGIN (KEEPS CENTERED) → margin-left / margin-top
+ *     EXAMPLE: 90% DISC → margin-left: -45%; margin-top: -45%;
+ *   - MOVE DISC LEFT / RIGHT               →  left: ...%   AND TWEAK margin-left
+ *   - MOVE DISC UP / DOWN                  →  top: ...%    AND TWEAK margin-top
+ *   - ART CROP / FOCUS IN THE CIRCLE       →  background-position: center | top | 50% 60%; etc.
+ * ═══════════════════════════════════════════════════════════════════════════════
+ */
+.page1 .cd-disc {
+  left: 57%;
+  top: 97%;
+  width: 80%;
+  height: 80%;
+  margin-left: -47%;
+  margin-top: -86%;
+  box-shadow: none;
+}
+
+/* Page 1: tuck control row closer under jewel case */
+.page1 .cd-unit__controls {
+  margin-top: clamp(-0.85rem, -2vmin, -0.4rem);
+}
+
+/* Page 1: play/pause + save — same outer box + same max icon slot */
+.page1 .btn-play {
+  width: var(--page1-control-hit);
+  height: var(--page1-control-hit);
+}
+
+.page1 .btn-play__img {
+  width: var(--page1-control-icon);
+  height: var(--page1-control-icon);
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+  transform-origin: center center;
+  transform: scale(1.09);
+}
+
+.page1 .btn-play[aria-pressed="true"] .btn-play__img {
+  transform: scale(1.09);
+}
+
+.page1 .btn-save {
+  width: var(--page1-save-hit);
+  height: var(--page1-save-hit);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 12px;
+}
+
+.page1 .btn-save img {
+  width: 75%;
+  height: 75%;
+  max-width: var(--page1-save-icon);
+  max-height: var(--page1-save-icon);
+  object-fit: contain;
+  object-position: center;
+}
+
+/*
+ * ═══════════════════════════════════════════════════════════════════════════════
+ * PAGE 1 — NEXT ARROW (next page.png) CENTER-RIGHT OF CARD (ABSOLUTE; DOES NOT MOVE CD ROW)
+ * FILE: index.html — nav.pager--next AFTER .page1__cd-row
+ * EDIT:  right / top / .pager__img width
+ * ═══════════════════════════════════════════════════════════════════════════════
+ */
+.page1 .pager--next {
+  position: absolute;
+  right: clamp(0.45rem, 3.2vw, 1.5rem);
+  top: 60%;
+  transform: translateY(-50%);
+  margin: 0;
+  margin-right: -5%;
+  z-index: 2;
+  flex-shrink: 0;
+  pointer-events: auto;
+}
+
+.page1 .pager--next .pager__img {
+  width: min(46px, 4.9vw);
+  height: auto;
+  display: block;
+}
+
+.pager {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: clamp(0, 1vmin, 0.25rem);
+}
+
+.pager__link {
+  display: block;
+  line-height: 0;
+  text-decoration: none;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.pager__link:hover {
+  transform: scale(1.15);
+}
+
+.pager__link:active {
+  transform: scale(0.95);
+}
+
+.pager__img {
+  width: min(48px, 11vmin);
+  height: auto;
+  display: block;
+}
+
+/* Header stack: title banner + Press and Hold on a CD to Listen.png */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.15rem, 1vmin, 0.75rem);
+  width: 100%;
+  max-width: 94%;
+  margin-bottom: clamp(0.25rem, 1.2vmin, 0.65rem);
+  flex: 0 1 auto;
+  min-height: 0;
+}
+
+/* Page 1: extra space under hint before CD row (cases + play/save) */
+.page1 .hero {
+  margin-bottom: clamp(0.85rem, 2.8vmin, 1.45rem);
+}
+
+/*
+ * Title banner .png — move down: increase margin-top (all pages with this img).
+ * Page 1 only: use .page1 .hero__title-img { margin-top: ... } in addition or instead.
+ */
+.hero__title-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 5.5%;
+  max-width: 85%;
+  max-height: min(16vh, 105px);
+  object-fit: contain;
+}
+
+/* Extra nudge on page 1 only (index.html) */
+.page1 .hero__title-img {
+  margin-top: 15%;
+}
+
+/* --- Press and Hold on a CD to Listen.png --- */
+.hero__hint-img {
+  display: block;
+  width: 45%;
+  height: auto;
+  margin-top: 3%;
+  max-width: 78%;
+  max-height: min(7.5vh, 48px);
+  object-fit: contain;
+}
+
+/*
+ * Page 1 row uses BOTH .cd-row and .page1__cd-row — generic .cd-row in style.css would override .page1__cd-row
+ * (same specificity, later rule wins). This block MUST stay after .cd-row in the cascade (page1.css loads after style.css).
+ */
+.page1 .page1__cd-row {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 12%;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.4rem, 2.5vmin, 1.75rem);
+  min-height: 0;
+  overflow: visible;
+}
+
+@media (max-width: 720px) {
+  .pager {
+    width: auto;
+    margin-left: 0;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /*
+   * PAGE 1 NARROW SCREENS — VERTICAL GAP WHEN ROW WRAPS
+   * EDIT:  row-gap: ...
+   */
+  .page1 .page1__cd-row {
+    flex-wrap: wrap;
+    align-content: center;
+    row-gap: 0.65rem;
+  }
+}

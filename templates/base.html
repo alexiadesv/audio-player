@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Happy Anniversary!</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/page1.css') }}">
+</head>
+<body>
+  <div class="page-bg" role="presentation" style="background-image: url('{{ url_for('page1_assets', filename='homepage.png') }}');"></div>
+  <main class="shell">
+    <div class="card-visual">
+      <img class="card-visual__front" src="{{ url_for('page1_assets', filename='homepage_front.png') }}" alt="">
+      <img class="card-visual__accent" src="{{ url_for('page1_assets', filename='homepage_accent.png') }}" alt="">
+      <div class="card-visual__body">
+        {% block content %}{% endblock %}
+      </div>
+    </div>
+  </main>
+  <script src="{{ url_for('static', filename='js/player.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "audioapp",
+  "private": true,
+  "description": "Node launcher for the Flask audio app (npm run dev)",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
