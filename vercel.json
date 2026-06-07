@@ -8,8 +8,7 @@
         "includeFiles": [
           "templates/**",
           "static/**",
-          "page1_assets/**",
-          "page2_assets/**"
+          "page1_assets/**"
         ]
       }
     }

@@ -20,3 +20,9 @@ Thumbs.db
 # Editors
 .vscode/
 .idea/
+
+# PyInstaller build artifacts
+build/
+dist/
+*.spec
+.vercel

@@ -11,12 +11,11 @@ body:has(.page1) {
 body:has(.page1) a,
 body:has(.page1) button,
 body:has(.page1) [data-play],
-body:has(.page1) .btn-save,
-body:has(.page1) .pager__link {
+body:has(.page1) .btn-save {
   cursor: url('/static/cursor-pointer.png'), pointer;
 }
 
-/* --- Page 1 (index.html): hero + cd row; next arrow absolutely on center-right --- */
+/* --- Page 1 (index.html): hero + cd row --- */
 .page1 {
   position: relative;
   display: flex;
@@ -38,7 +37,7 @@ body:has(.page1) .pager__link {
 
 /*
  * ═══════════════════════════════════════════════════════════════════════════════
- * PAGE 1 — MOVE / SPACE THE THREE CD COLUMNS (NEXT ARROW: .page1 .pager — OUTSIDE THIS ROW)
+ * PAGE 1 — MOVE / SPACE THE THREE CD COLUMNS
  * FILE: index.html — section.page1__cd-row
  * EDIT HERE:
  *   - GAP BETWEEN THE THREE CASES  →  .page1 .page1__cd-row { gap: ... }  (RULE IS BELOW .cd-row IN FILE)
@@ -140,61 +139,6 @@ body:has(.page1) .pager__link {
   object-position: center;
 }
 
-/*
- * ═══════════════════════════════════════════════════════════════════════════════
- * PAGE 1 — NEXT ARROW (next page.png) CENTER-RIGHT OF CARD (ABSOLUTE; DOES NOT MOVE CD ROW)
- * FILE: index.html — nav.pager--next AFTER .page1__cd-row
- * EDIT:  right / top / .pager__img width
- * ═══════════════════════════════════════════════════════════════════════════════
- */
-.page1 .pager--next {
-  position: absolute;
-  right: clamp(0.45rem, 3.2vw, 1.5rem);
-  top: 60%;
-  transform: translateY(-50%);
-  margin: 0;
-  margin-right: -5%;
-  z-index: 2;
-  flex-shrink: 0;
-  pointer-events: auto;
-}
-
-.page1 .pager--next .pager__img {
-  width: min(46px, 4.9vw);
-  height: auto;
-  display: block;
-}
-
-.pager {
-  flex: 0 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.25rem;
-  margin-left: clamp(0, 1vmin, 0.25rem);
-}
-
-.pager__link {
-  display: block;
-  line-height: 0;
-  text-decoration: none;
-  transition: transform 0.2s ease, filter 0.2s ease;
-}
-
-.pager__link:hover {
-  transform: scale(1.15);
-}
-
-.pager__link:active {
-  transform: scale(0.95);
-}
-
-.pager__img {
-  width: min(48px, 11vmin);
-  height: auto;
-  display: block;
-}
-
 /* Header stack: title banner + Press and Hold on a CD to Listen.png */
 .hero {
   display: flex;
@@ -223,14 +167,14 @@ body:has(.page1) .pager__link {
   width: 100%;
   height: auto;
   margin-top: 5.5%;
-  max-width: 85%;
-  max-height: min(16vh, 105px);
+  max-width: 94%;
+  max-height: min(20vh, 130px);
   object-fit: contain;
 }
 
 /* Extra nudge on page 1 only (index.html) */
 .page1 .hero__title-img {
-  margin-top: 15%;
+  margin-top: 17%;
 }
 
 /* --- Press and Hold on a CD to Listen.png --- */
@@ -238,7 +182,7 @@ body:has(.page1) .pager__link {
   display: block;
   width: 45%;
   height: auto;
-  margin-top: 3%;
+  margin-top: 1%;
   max-width: 78%;
   max-height: min(7.5vh, 48px);
   object-fit: contain;
@@ -262,13 +206,6 @@ body:has(.page1) .pager__link {
 }
 
 @media (max-width: 720px) {
-  .pager {
-    width: auto;
-    margin-left: 0;
-    flex-direction: column;
-    justify-content: center;
-  }
-
   /*
    * PAGE 1 NARROW SCREENS — VERTICAL GAP WHEN ROW WRAPS
    * EDIT:  row-gap: ...

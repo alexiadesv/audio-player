@@ -1,6 +1,6 @@
 /*
- * Shared layout + CD player primitives (both pages).
- * Page-specific rules:  static/css/page1.css  |  static/css/page2.css
+ * Shared layout + CD player primitives.
+ * Page-specific rules:  static/css/page1.css
  *
  * QUICK MAP — WHERE TO EDIT (ALL CAPS SECTIONS BELOW):
  *   PAGE 1 OVERRIDES .................  page1.css (search "PAGE 1 —")

@@ -1,13 +1,6 @@
 (function () {
   "use strict";
 
-  document.querySelectorAll("[data-next-page]").forEach((el) => {
-    el.addEventListener("click", (e) => {
-      const href = el.getAttribute("href");
-      if (!href || href === "#") e.preventDefault();
-    });
-  });
-
   const row = document.querySelector(".cd-row");
   if (!row) return;
 
